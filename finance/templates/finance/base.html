@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinTrack</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,Verdana,sans-serif;background:#f7f8fc;color:#17172b}
+a{color:#5b3df5;text-decoration:none;font-weight:600}
+h1,h2,h3{margin:0 0 8px;letter-spacing:-.02em}
+.muted,.helptext{color:#74748c;font-size:13px}
+.helptext{display:block}
+.app{display:flex;min-height:100vh}
+nav{width:240px;flex:none;background:#17153a;padding:28px 18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+nav a,nav button{display:flex;gap:12px;align-items:center;color:#bdbbe0;padding:12px 14px;border-radius:12px;background:none;border:0;font:600 14px Manrope,sans-serif;cursor:pointer;width:100%;transition:.2s}
+nav a:hover,nav button:hover,nav a.on{background:#5b3df5;color:#fff}
+.logo{font-size:22px;font-weight:800;color:#fff;display:flex;gap:10px;align-items:center;margin-bottom:24px}
+.user{margin-top:auto;color:#fff;padding:12px 14px;border-top:1px solid #ffffff22}
+svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;min-width:0;padding:30px;max-width:1200px;margin:auto;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 10px 30px #17153a0f;margin-bottom:20px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#fff;background:linear-gradient(120deg,#3b23c4,#7c4dff 60%,#b79cff);padding:30px}
+.hero svg{width:200px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.stats b{display:block;font-size:28px;margin-top:8px}
+.dot{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#eeeaff;color:#5b3df5;margin-bottom:12px}
+.in{color:#12855a}.out{color:#d94a5c}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.bar{height:12px;border-radius:12px;background:#eeeaff;overflow:hidden;margin:14px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#5b3df5,#b79cff)}
+.bar.over i{background:#d94a5c}
+.row{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #eeeef6;flex-wrap:wrap}
+.row .dot{margin:0}
+.grow{flex:1;min-width:140px}
+.btn,.save{display:inline-block;background:#5b3df5;color:#fff;border:0;border-radius:12px;padding:13px 20px;font:600 14px Manrope,sans-serif;cursor:pointer;transition:.2s}
+.btn:hover,.save:hover{transform:translateY(-2px);box-shadow:0 8px 20px #5b3df555}
+.del{background:#fdecee;color:#d94a5c;border:0;border-radius:10px;padding:8px 12px;cursor:pointer}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input:not([type=radio]),select{width:100%;padding:13px;border:1px solid #dcdcea;border-radius:12px;font:inherit;background:#fff}
+input:focus,select:focus{outline:3px solid #b79cff66}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick label{margin:0;border:2px solid #eeeef6;border-radius:14px;padding:16px;cursor:pointer}
+.pick label:has(:checked){border-color:#5b3df5;background:#f3f0ff}
+.errorlist{color:#d94a5c;padding-left:18px}
+.msg{background:#e5f6ee;color:#12855a;padding:14px;border-radius:12px;margin-bottom:16px}
+.auth{display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh}
+.art{background:radial-gradient(circle at 85% 10%,#9b6bff,transparent 40%),linear-gradient(150deg,#17153a,#4527d6);color:#fff;padding:48px 7%}
+.art h1{font-size:40px;line-height:1.15;margin:30px 0 14px}
+.art svg{width:100%;max-width:440px}
+.side{display:grid;place-items:center;padding:30px;background:#fff}
+.side>div{width:100%;max-width:370px}
+.side .save{width:100%;margin:22px 0}
+@media(max-width:760px){.app,.auth{display:block}nav{width:100%;height:auto;position:static}main{padding:16px}.hero svg{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="display:none">
+ <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="wallet" viewBox="0 0 24 24"><path d="M3 7h16v13H3zM3 7l13-4v4M15 13h4"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M7 7l10 10M17 9v8H9"/></symbol>
+ <symbol id="exit" viewBox="0 0 24 24"><path d="M9 4H4v16h5M16 8l4 4-4 4M20 12H9"/></symbol>
+</svg>
+{% if user.is_authenticated %}
+{% with page=request.resolver_match.url_name %}
+<div class="app">
+<nav>
+ <div class="logo"><svg class="i"><use href="#wallet"/></svg>FinTrack</div>
+ <a href="{% url 'dashboard' %}" class="{% if page == 'dashboard' %}on{% endif %}"><svg class="i"><use href="#home"/></svg>Dashboard</a>
+ <a href="{% url 'dashboard' %}#transactions"><svg class="i"><use href="#list"/></svg>Transactions</a>
+ <a href="{% url 'add' %}" class="{% if page == 'add' %}on{% endif %}"><svg class="i"><use href="#plus"/></svg>Add transaction</a>
+ <a href="{% url 'budget' %}" class="{% if page == 'budget' %}on{% endif %}"><svg class="i"><use href="#wallet"/></svg>Monthly budget</a>
+ <div class="user"><b>{{ user.username }}</b></div>
+ <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button><svg class="i"><use href="#exit"/></svg>Log out</button></form>
+</nav>
+<main>
+ {% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+ {% block content %}{% endblock %}
+</main>
+</div>
+{% endwith %}
+{% else %}
+<div class="auth">
+ <div class="art">
+  <div class="logo"><svg class="i"><use href="#wallet"/></svg>FinTrack</div>
+  <h1>Take control of your money. Build better habits.</h1>
+  <p>Track income, plan your month and see where every rupee goes.</p>
+  <svg viewBox="0 0 440 300" role="img" aria-label="Bank card, chart and coins">
+   <circle cx="230" cy="150" r="140" fill="#ffffff10"/>
+   <g transform="rotate(-8 180 120)"><rect x="50" y="50" width="260" height="160" rx="20" fill="#b79cff"/><rect x="76" y="90" width="42" height="30" rx="6" fill="#ffd66b"/><path d="M76 160h150M76 184h90" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>
+   <rect x="200" y="150" width="200" height="130" rx="18" fill="#fff"/>
+   <path d="M220 250l40-30 35 14 40-50 45-15" fill="none" stroke="#5b3df5" stroke-width="6" stroke-linecap="round"/>
+   <circle cx="370" cy="80" r="36" fill="#ffd66b"/><text x="370" y="93" font-size="36" text-anchor="middle" fill="#7a5600">&#8377;</text>
+  </svg>
+ </div>
+ <div class="side"><div>{% block auth %}{% endblock %}</div></div>
+</div>
+{% endif %}
+<script>
+document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{
+  const s=document.querySelectorAll('input[type=password],input[data-pw]');
+  s.forEach(i=>{i.dataset.pw=1;i.type=i.type==='password'?'text':'password'})});
+</script>
+{% block script %}{% endblock %}
+</body>
+</html>

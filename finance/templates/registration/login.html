@@ -1,0 +1,14 @@
+{% extends "finance/base.html" %}
+{% block auth %}
+<h2>Welcome back</h2>
+<p class="muted">Log in to see your dashboard.</p>
+{% if form.errors %}<p class="out">Wrong username or password.</p>{% endif %}
+<form method="post">{% csrf_token %}
+ <input type="hidden" name="next" value="{{ next }}">
+ <label for="id_username">Username</label><input id="id_username" name="username" required>
+ <label for="id_password">Password</label><input id="id_password" name="password" type="password" required>
+ <p><a href="#" data-eye onclick="return false">Show or hide password</a></p>
+ <button class="save">Log in</button>
+</form>
+<p>New here? <a href="{% url 'register' %}">Create an account</a></p>
+{% endblock %}
